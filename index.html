@@ -1,0 +1,95 @@
+import os
+
+html_content = '''
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Generation UI</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        #main-container { display: flex; flex-direction: column; gap: 20px; max-width: 900px; margin: auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px; }
+        section { border: 1px solid #eee; padding: 15px; border-radius: 5px; background-color: #f9f9f9; }
+        h2 { color: #333; }
+        #imagePreview { max-width: 100%; height: auto; margin-top: 10px; border: 1px solid #ddd; border-radius: 4px; padding: 5px; background-color: #fff; }
+    </style>
+</head>
+<body>
+    <div id="main-container">
+        <h1>Video Generation Web UI</h1>
+
+        <section id="image-upload-section">
+            <h2>1. Upload Image</h2>
+            <input type="file" id="imageUpload" accept="image/*">
+            <img id="imagePreview" src="#" alt="Image Preview" style="display: none;">
+            <p>Select an image to generate a video from.</p>
+        </section>
+
+        <section id="prompt-input-section">
+            <h2>2. Enter Prompt</h2>
+            <textarea id="promptInput" rows="4" cols="50" placeholder="Enter your prompt here..."></textarea>
+            <button id="generateVideoButton">Generate Video</button>
+        </section>
+
+        <section id="video-display-section">
+            <h2>3. Generated Video</h2>
+            <video id="generatedVideo" controls width="100%" style="display: none;">
+                Your browser does not support the video tag.
+            </video>
+            <p id="videoPlaceholder">Video will appear here after generation.</p>
+        </section>
+    </div>
+
+    <script>
+        document.getElementById('generateVideoButton').addEventListener('click', function() {
+            console.log('Generate Video button clicked!');
+
+            const promptText = document.getElementById('promptInput').value;
+            const imageSrc = document.getElementById('imagePreview').src;
+            const generatedVideo = document.getElementById('generatedVideo');
+            const videoPlaceholder = document.getElementById('videoPlaceholder');
+
+            console.log('Prompt:', promptText);
+            if (imageSrc && imageSrc !== '#') {
+                console.log('Image data present (base64 URL length):', imageSrc.length);
+            } else {
+                console.log('No image selected.');
+            }
+            
+            // Simulate video generation response after a delay
+            setTimeout(function() {
+                const simulatedVideoUrl = 'https://www.w3schools.com/html/mov_bbb.mp4'; // Example video URL
+                generatedVideo.src = simulatedVideoUrl;
+                generatedVideo.style.display = 'block';
+                videoPlaceholder.style.display = 'none';
+                console.log('Simulated video generated and displayed.');
+            }, 3000); // Simulate a 3-second generation time
+        });
+
+        const imageUpload = document.getElementById('imageUpload');
+        const imagePreview = document.getElementById('imagePreview');
+
+        imageUpload.addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    imagePreview.src = e.target.result;
+                    imagePreview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                imagePreview.src = '#';
+                imagePreview.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
+'''
+
+with open('index.html', 'w') as f:
+    f.write(html_content)
+
+print("Updated index.html with video display logic.")
